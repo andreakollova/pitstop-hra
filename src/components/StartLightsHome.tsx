@@ -118,7 +118,7 @@ export const StartLightsHome: React.FC<StartLightsHomeProps> = ({
         </div>
 
         <h1 className="mt-6 font-display text-3xl font-bold tracking-tight text-white [text-wrap:balance]">
-          Pit Stop Výzva
+          Private Pit Stop
         </h1>
 
         <p className="mt-2 text-sm text-neutral-400 leading-relaxed max-w-[300px]">
