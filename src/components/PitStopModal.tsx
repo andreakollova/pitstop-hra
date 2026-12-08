@@ -510,7 +510,7 @@ export const PitStopModal: React.FC<PitStopModalProps> = ({
         {/* Bottom Summary & Controls */}
         <div className="w-full shrink-0">
           <div className="w-full py-3 border-t border-white/8 text-center">
-            <p className="font-display text-sm font-semibold text-neutral-200 leading-snug [text-wrap:balance]">
+            <p className="font-display text-[11px] font-medium text-neutral-400 leading-snug [text-wrap:balance]">
               {allLocked
                 ? `${activeTire.name} (${activeTire.code}) · ${combo.action} ${combo.bodyPart} · ${combo.style}`
                 : 'Mechanici nasadzujú pneumatiky...'}
