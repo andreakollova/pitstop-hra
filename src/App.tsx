@@ -76,55 +76,79 @@ export default function App() {
   const animRef = useRef<number>(0);
   const lastTimeRef = useRef<number>(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const lapRef = useRef(1);
+  const isPitStoppingRef = useRef(false);
+  const usedIdsRef = useRef<Set<string>>(new Set());
+  const pitTriggeredRef = useRef(false);
 
-  const drawCard = useCallback((phase: Phase): Card => {
-    const available = cards.filter((c) => c.phase === phase && !usedIds.has(c.id));
+  // Keep refs in sync
+  useEffect(() => { lapRef.current = lap; }, [lap]);
+  useEffect(() => { isPitStoppingRef.current = isPitStopping; }, [isPitStopping]);
+
+  const drawCard = (phase: Phase): Card => {
+    const used = usedIdsRef.current;
+    const available = cards.filter((c) => c.phase === phase && !used.has(c.id));
     let card: Card;
     if (available.length === 0) {
       const all = cards.filter((c) => c.phase === phase);
       card = all[Math.floor(Math.random() * all.length)];
     } else {
       card = available[Math.floor(Math.random() * available.length)];
-      setUsedIds((prev) => new Set(prev).add(card.id));
+      usedIdsRef.current = new Set(used).add(card.id);
+      setUsedIds(usedIdsRef.current);
     }
     return card;
-  }, [usedIds]);
+  };
 
-  const triggerPitstop = useCallback(() => {
-    const phase = pickPhaseForLap(lap);
+  const triggerPitstop = () => {
+    const phase = pickPhaseForLap(lapRef.current);
     const card = drawCard(phase);
     const duration = getPitDuration(phase);
     setPitstopCard(card);
     setPitstopDuration(duration);
     setPitstopTimer(duration);
     setIsPitStopping(true);
+    isPitStoppingRef.current = true;
     setScreen('pitstop');
-  }, [lap, drawCard]);
+  };
 
-  // Racing loop
+  // Racing loop - only depends on screen
   useEffect(() => {
     if (screen !== 'racing') return;
-    lastTimeRef.current = performance.now();
+
+    pitTriggeredRef.current = false;
+    lastTimeRef.current = 0;
 
     const animate = (time: number) => {
+      if (lastTimeRef.current === 0) {
+        lastTimeRef.current = time;
+        animRef.current = requestAnimationFrame(animate);
+        return;
+      }
+
       const delta = time - lastTimeRef.current;
       lastTimeRef.current = time;
 
       setProgress((prev) => {
         const newProgress = prev + delta / LAP_DURATION;
-        if (prev < PITSTOP_TRIGGER && newProgress >= PITSTOP_TRIGGER && !isPitStopping) {
+
+        if (prev < PITSTOP_TRIGGER && newProgress >= PITSTOP_TRIGGER && !isPitStoppingRef.current && !pitTriggeredRef.current) {
+          pitTriggeredRef.current = true;
           triggerPitstop();
           return PITSTOP_TRIGGER;
         }
+
         if (newProgress >= 1) {
-          if (lap >= TOTAL_LAPS) {
+          if (lapRef.current >= TOTAL_LAPS) {
             setScreen('finish');
             return 1;
           }
           setLap((l) => l + 1);
           setTireWear(100);
+          pitTriggeredRef.current = false;
           return 0;
         }
+
         return newProgress;
       });
 
@@ -135,7 +159,7 @@ export default function App() {
 
     animRef.current = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animRef.current);
-  }, [screen, lap, isPitStopping, triggerPitstop]);
+  }, [screen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Pitstop countdown
   useEffect(() => {
@@ -149,21 +173,39 @@ export default function App() {
   const completePitstop = () => {
     setCompletedChallenges((c) => c + 1);
     setIsPitStopping(false);
+    isPitStoppingRef.current = false;
     setTireWear(100);
-    if (lap >= TOTAL_LAPS) { setScreen('finish'); }
-    else { setLap((l) => l + 1); setProgress(0); setScreen('racing'); }
+    if (lapRef.current >= TOTAL_LAPS) { setScreen('finish'); }
+    else {
+      const nextLap = lapRef.current + 1;
+      setLap(nextLap);
+      lapRef.current = nextLap;
+      setProgress(0);
+      setScreen('racing');
+    }
   };
 
   const skipPitstop = () => {
     setIsPitStopping(false);
+    isPitStoppingRef.current = false;
     setTireWear(100);
-    if (lap >= TOTAL_LAPS) { setScreen('finish'); }
-    else { setLap((l) => l + 1); setProgress(0); setScreen('racing'); }
+    if (lapRef.current >= TOTAL_LAPS) { setScreen('finish'); }
+    else {
+      const nextLap = lapRef.current + 1;
+      setLap(nextLap);
+      lapRef.current = nextLap;
+      setProgress(0);
+      setScreen('racing');
+    }
   };
 
   const startRace = () => {
     setLap(1); setProgress(0); setSpeed(0); setTireWear(100);
     setUsedIds(new Set()); setCompletedChallenges(0); setIsPitStopping(false);
+    lapRef.current = 1;
+    isPitStoppingRef.current = false;
+    usedIdsRef.current = new Set();
+    pitTriggeredRef.current = false;
     setScreen('racing');
   };
 
