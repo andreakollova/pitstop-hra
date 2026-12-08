@@ -142,7 +142,7 @@ export const TIRE_COMPOUNDS: Record<TireCompoundId, TireCompoundMeta> = {
     id: 'wet',
     code: 'W',
     name: 'Wet',
-    vibe: 'Na mokro · Hlboko',
+    vibe: 'Vlhko · Zmyselne',
     color: '#38BDF8',
     textOnBadge: '#09090b',
   },
@@ -186,9 +186,9 @@ export const ACTIONS_BY_TIRE: Record<TireCompoundId, string[]> = {
   wet: [
     'Francúzsky bozk',
     'Mokrý bozk',
-    'Hlboký bozk',
     'Zmyselný bozk',
     'Bozk s jazykom',
+    'Pomalý vlhký bozk',
   ],
 };
 
