@@ -188,7 +188,7 @@ export const ACTIONS_BY_TIRE: Record<TireCompoundId, string[]> = {
     'Mokrý bozk',
     'Zmyselný bozk',
     'Bozk s jazykom',
-    'Pomalý vlhký bozk',
+    'Pomalý bozk',
   ],
 };
 
