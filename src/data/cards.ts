@@ -6,23 +6,26 @@ export interface Card {
   text: string;
 }
 
-export const phaseInfo: Record<Phase, { name: string; color: string; emoji: string; description: string }> = {
+export const phaseInfo: Record<Phase, { name: string; label: string; color: string; glowClass: string; description: string }> = {
   warmup: {
-    name: 'Warm-up',
-    color: '#C5A46D',
-    emoji: '🔥',
+    name: 'Formation Lap',
+    label: 'WARM-UP',
+    color: '#ff6b35',
+    glowClass: 'glow-orange',
     description: 'Zahrejte sa',
   },
   main: {
-    name: 'Main Event',
-    color: '#B51D28',
-    emoji: '❤️‍🔥',
-    description: 'Hlavný ťah',
+    name: 'Race Mode',
+    label: 'MAIN EVENT',
+    color: '#e10600',
+    glowClass: 'glow-red',
+    description: 'Plný plyn',
   },
   cooldown: {
-    name: 'Cooldown',
-    color: '#123B28',
-    emoji: '💫',
+    name: 'Cool-down Lap',
+    label: 'COOLDOWN',
+    color: '#00d2be',
+    glowClass: 'glow-teal',
     description: 'Vychladnite spolu',
   },
 };
@@ -63,7 +66,7 @@ export const cards: Card[] = [
   { id: 'c2', phase: 'cooldown', text: 'Jemne jej masíruj pokožku hlavy.' },
   { id: 'c3', phase: 'cooldown', text: 'Dopraj jej masáž dlaní.' },
   { id: 'c4', phase: 'cooldown', text: 'Povedz jej niečo, čo si jej ešte nikdy nepovedala.' },
-  { id: 'c5', phase: 'cooldown', text: 'Prstom jej nakresli na chrbát tajný odkaz.' },
+  { id: 'c5', phase: 'cooldown', text: 'Prstom jej nakresli na chrbte tajný odkaz.' },
   { id: 'c6', phase: 'cooldown', text: 'Objímte sa a synchronizujte dych na 30 sekúnd.' },
   { id: 'c7', phase: 'cooldown', text: 'Pohlaď ju po vlasoch a pobozkaj na čelo.' },
   { id: 'c8', phase: 'cooldown', text: 'Povedz jej, aký je tvoj najobľúbenejší spoločný moment.' },
