@@ -424,9 +424,9 @@ export const PitStopModal: React.FC<PitStopModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/84">
+    <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/95">
       {/* Spacious Mobile Pit Stop Card */}
-      <div className="w-full max-w-md h-[94dvh] rounded-t-3xl bg-[#0a0a0c] border-t border-x border-white/10 px-5 pt-4 pb-5 pb-safe shadow-2xl flex flex-col justify-between overflow-hidden">
+      <div className="w-full max-w-md h-[94dvh] rounded-t-3xl bg-[#0a0a0c] border-t border-x border-white/10 px-5 pt-4 pb-5 pb-safe shadow-2xl flex flex-col justify-between overflow-hidden" style={{ paddingBottom: 'max(20px, env(safe-area-inset-bottom, 20px))', backgroundColor: '#0a0a0c' }}>
         {/* Clean Header: F1 Logo + Team/Pit Stop + Countdown Ring */}
         <div className="flex items-center justify-between w-full pb-3 border-b border-white/8 shrink-0">
           <div className="text-left">
