@@ -122,7 +122,7 @@ export const StartLightsHome: React.FC<StartLightsHomeProps> = ({
         </h1>
 
         <p className="mt-2 text-sm text-neutral-400 leading-relaxed max-w-[300px]">
-          V každom kole vás v boxoch čaká nová výzva na bozkávanie. Skončíte, kedy chcete.
+          Škriatkyňa si pre teba pripravila Private Pit Stop. V každom kole ťa v boxoch čaká bozk.
         </p>
 
         {/* Team Picker */}
